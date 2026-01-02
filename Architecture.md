@@ -9,27 +9,29 @@ LOGOS consists of five tightly-coupled components that communicate via REST APIs
 │                              Apollo                                      │
 │                    (CLI / Web Dashboard)                                │
 └────────────────────────────────┬────────────────────────────────────────┘
-                                 │
+                                 ↕
 ┌────────────────────────────────┴────────────────────────────────────────┐
 │                              Hermes                                      │
 │                  (Language: STT/TTS, NLP, Embeddings)                   │
 └────────────────────────────────┬────────────────────────────────────────┘
-                                 │
+                                 ↕
 ┌────────────────────────────────┴────────────────────────────────────────┐
 │                              Sophia                                      │
 │              (Cognitive Core: Planning, Reasoning)                       │
 └───────────────────────────────────────────────────┬─────────────────────┘
-                                                    │
+                                                    ↕
                                         ┌───────────┴───────────┐
                                         │        Talos          │
                                         │  (Hardware Abstraction)│
                                         └───────────────────────┘
-                                                    │
+                                                    ↕
 ┌───────────────────────────────────────────────────┴─────────────────────┐
 │                         HCG (Neo4j + Milvus)                             │
 │                    Hybrid Cognitive Graph                                │
 └─────────────────────────────────────────────────────────────────────────┘
 ```
+
+All communication between components is bidirectional via REST APIs.
 
 ## Components
 

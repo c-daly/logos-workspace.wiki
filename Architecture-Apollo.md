@@ -60,15 +60,13 @@ Stack: Vite + React + TypeScript + Tailwind
 ## Data Flow
 
 ```
-User Input ──► Apollo ──► Hermes ──► Sophia
-                │           │           │
-                ▼           ▼           ▼
-            Display     STT/NLP     HCG Update
-                │                       │
-                └───────────────────────┘
-                            ▼
-                   Response to User
+User ◄──► Apollo ◄──► Hermes ◄──► Sophia ◄──► HCG
+              │           │           │
+              ▼           ▼           ▼
+          Display     STT/NLP     Planning
 ```
+
+All communication is bidirectional - responses flow back through the same path.
 
 ---
 
