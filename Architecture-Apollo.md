@@ -34,7 +34,7 @@ apollo diagnostics
 
 ### Web Dashboard
 
-**Status: Planned**
+**Status: Implemented**
 
 Components:
 - Chat panel (goal input, responses)
@@ -95,7 +95,7 @@ result = client.process_goal(goal="pick up the red block")
 
 ---
 
-## Web Dashboard Structure (Planned)
+## Web Dashboard Structure
 
 ```
 webapp/
