@@ -1,6 +1,6 @@
 # Talos Architecture
 
-Talos is the hardware abstraction layer - manages capabilities, sensors, and actuators.
+Talos is the hardware abstraction layer - sensors, actuators, and physical world simulation.
 
 **Repository:** [talos](https://github.com/c-daly/talos)
 **Port:** 58000
@@ -9,37 +9,14 @@ Talos is the hardware abstraction layer - manages capabilities, sensors, and act
 
 ## Role
 
-Talos abstracts hardware interactions:
-- Capability registry (available actions)
-- Sensor data collection
-- Actuator command dispatch
-- Simulation mode for testing
+Talos abstracts physical hardware interactions:
+- Sensor data collection (cameras, LIDAR, etc.)
+- Actuator command dispatch (motors, grippers, etc.)
+- Simulation mode for testing without hardware
 
 **Key principle:** Same API whether simulated or physical hardware.
 
----
-
-## Capability Model
-
-Capabilities are actions Sophia can plan with:
-
-```python
-{
-    "capability_id": "capability-talos-pick",
-    "name": "pick",
-    "parameters": {
-        "target": "entity_id",
-        "approach": "top|side|front"
-    },
-    "preconditions": [
-        "gripper_available",
-        "target_in_reach"
-    ],
-    "effects": [
-        "target_grasped"
-    ]
-}
-```
+Note: Sophia's capability system is broader than Talos - it includes hardware actions (via Talos), but also non-hardware capabilities like code execution, web search, and LLM queries.
 
 ---
 
@@ -74,8 +51,7 @@ Simulators are:
 
 | Endpoint | Purpose | Status |
 |----------|---------|--------|
-| `/capabilities` | List available capabilities | **Implemented** |
-| `/execute` | Run a capability | **Implemented** |
+| `/execute` | Execute hardware action | **Implemented** |
 | `/sensors` | Get sensor readings | **Planned** |
 | `/status` | Hardware/simulator status | **Implemented** |
 
@@ -83,14 +59,16 @@ Simulators are:
 
 ## Integration
 
+Talos is a simple execution layer - it receives commands and returns results. All planning logic, capability reasoning, and world model updates happen in Sophia.
+
 ```
-Sophia Executor ──► Talos API ──► Simulator / Driver
-                                        │
-                                        ▼
-                                  World State Update
-                                        │
-                                        ▼
-                                  HCG State Node
+Sophia ──► Talos API ──► Simulator / Driver
+   │                           │
+   │                           ▼
+   │                     Execute Action
+   │                           │
+   └──────────────────────────►│
+         Results / Sensor Data
 ```
 
 ---
@@ -110,7 +88,6 @@ Sophia Executor ──► Talos API ──► Simulator / Driver
 | File | Purpose |
 |------|---------|
 | `src/talos/api.py` | FastAPI endpoints |
-| `src/talos/capability_registry.py` | Capability management |
 | `src/talos/simulators/` | Simulator implementations |
 | `src/talos/drivers/` | Hardware drivers (future) |
 
