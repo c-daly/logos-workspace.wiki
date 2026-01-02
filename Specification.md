@@ -27,11 +27,9 @@ LOGOS combines symbolic reasoning (knowledge graphs), learned world models (JEPA
 ### Data Flow
 
 ```
-User → Apollo → Sophia ↔ HCG (Neo4j + Milvus)
-                  ↓
-              Hermes (STT/TTS/NLP/Embed)
-                  ↓
-              Talos (Simulators / Hardware)
+User → Apollo → Hermes → Sophia ↔ HCG (Neo4j + Milvus)
+           (STT/TTS/NLP)    ↓
+                        Talos (Simulators / Hardware)
 ```
 
 ---
