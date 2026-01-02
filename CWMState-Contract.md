@@ -186,7 +186,9 @@ Used for persona/emotion reflection outputs.
 
 ---
 
-## Example
+## Complete Examples
+
+### CWM-A Example: Entity Detection
 
 ```json
 {
@@ -198,7 +200,11 @@ Used for persona/emotion reflection outputs.
   "status": "observed",
   "links": {
     "entity_ids": ["entity-chair-001"],
-    "process_ids": []
+    "process_ids": [],
+    "plan_id": null,
+    "media_sample_id": "media-frame-20260102-153000",
+    "persona_entry_id": null,
+    "talos_run_id": null
   },
   "tags": ["perception", "furniture"],
   "data": {
@@ -216,38 +222,230 @@ Used for persona/emotion reflection outputs.
 }
 ```
 
+### CWM-G Example: JEPA Prediction
+
+```json
+{
+  "state_id": "cwm_g_def456",
+  "model_type": "CWM_G",
+  "source": "jepa_runner",
+  "timestamp": "2026-01-02T15:30:05Z",
+  "confidence": 0.87,
+  "status": "imagined",
+  "links": {
+    "entity_ids": ["entity-red-block-001"],
+    "process_ids": ["process-pick-001"],
+    "plan_id": "plan-stack-blocks-001",
+    "media_sample_id": "media-frame-20260102-153000",
+    "persona_entry_id": null,
+    "talos_run_id": null
+  },
+  "tags": ["imagination", "pick-action", "jepa-v2.1"],
+  "data": {
+    "imagined": true,
+    "horizon_steps": 8,
+    "frames": [
+      "frame://imgstate-pick-001-0",
+      "frame://imgstate-pick-001-1",
+      "frame://imgstate-pick-001-2",
+      "frame://imgstate-pick-001-3"
+    ],
+    "embeddings": [0.12, -0.34, 0.56, 0.78, 0.23, -0.45],
+    "assumptions": [
+      "Block is graspable from above",
+      "No occlusion during approach",
+      "Gripper width sufficient"
+    ]
+  }
+}
+```
+
+### CWM-E Example: Persona Reflection
+
+```json
+{
+  "state_id": "cwm_e_ghi789",
+  "model_type": "CWM_E",
+  "source": "persona_engine",
+  "timestamp": "2026-01-02T16:00:00Z",
+  "confidence": 0.92,
+  "status": "reflected",
+  "links": {
+    "entity_ids": ["entity-glass-vase-001"],
+    "process_ids": ["process-pick-002", "process-place-002"],
+    "plan_id": null,
+    "media_sample_id": null,
+    "persona_entry_id": "persona-20260102-afternoon",
+    "talos_run_id": "talos-run-002"
+  },
+  "tags": ["reflection", "end-of-task", "learning"],
+  "data": {
+    "sentiment": "satisfied",
+    "confidence_delta": 0.15,
+    "caution_delta": 0.0,
+    "narrative": "Successfully handled a fragile glass vase for the first time. The cautious approach with reduced grip force was effective. This reinforces my preference for gentle handling of glass objects."
+  }
+}
+```
+
+---
+
+## CWMState vs HCG Nodes
+
+It is important to understand the relationship between CWMState envelopes and HCG nodes:
+
+| Aspect | CWMState Envelope | HCG Node |
+|--------|-------------------|----------|
+| **Purpose** | API transport/communication | Persistent storage |
+| **Lifetime** | Transient (per-request) | Persistent (graph) |
+| **Schema** | Unified envelope structure | Model-specific schema |
+| **Location** | API responses, logs, streams | Neo4j + Milvus |
+| **Format** | JSON | Neo4j properties + relationships |
+
+### Workflow
+
+```
+1. Event occurs (perception, action, reflection)
+                    │
+                    ▼
+2. Sophia creates HCG nodes with full schema
+   (Entity, Process, EmotionState, etc.)
+                    │
+                    ▼
+3. API endpoint wraps relevant data in CWMState envelope
+   for client consumption
+                    │
+                    ▼
+4. Client receives uniform CWMState regardless of model_type
+```
+
+### Example Mapping
+
+**HCG Storage (Neo4j):**
+```cypher
+CREATE (e:Entity {
+    uuid: 'entity-chair-001',
+    type: 'Chair',
+    position_x: 1.0,
+    position_y: 2.0,
+    position_z: 0.0,
+    created_at: datetime(),
+    updated_at: datetime(),
+    confidence: 0.85,
+    source: 'perception'
+})
+```
+
+**API Response (CWMState):**
+```json
+{
+  "state_id": "cwm_a_abc123",
+  "model_type": "CWM_A",
+  "data": {
+    "entities": [{"uuid": "entity-chair-001", "type": "Chair", ...}]
+  }
+}
+```
+
 ---
 
 ## SDK Models
 
 Generated SDK models exist in `logos/sdk/python/sophia/logos_sophia_sdk/models/`:
 
-- `cwm_state.py` - Main envelope
-- `cwm_state_data.py` - Union type for payloads
-- `cwm_state_links.py` - Links object
-- `cwma_graph_data.py` - CWM-A payload
-- `cwmg_imagined_data.py` - CWM-G payload
-- `cwme_sentiment_data.py` - CWM-E payload
+| File | Class | Purpose |
+|------|-------|---------|
+| `cwm_state.py` | `CWMState` | Main envelope class |
+| `cwm_state_data.py` | `CWMStateData` | Union type (oneOf) for payloads |
+| `cwm_state_links.py` | `CWMStateLinks` | Links object for node references |
+| `cwma_graph_data.py` | `CWMAGraphData` | CWM-A payload schema |
+| `cwmg_imagined_data.py` | `CWMGImaginedData` | CWM-G payload schema |
+| `cwme_sentiment_data.py` | `CWMESentimentData` | CWM-E payload schema |
+
+### SDK Usage Example
+
+```python
+from logos_sophia_sdk.models import CWMState, CWMStateLinks, CWMAGraphData
+
+# Create a CWM-A state
+state = CWMState(
+    state_id="cwm_a_abc123",
+    model_type="CWM_A",
+    source="orchestrator",
+    timestamp=datetime.now(timezone.utc),
+    confidence=0.85,
+    status="observed",
+    links=CWMStateLinks(
+        entity_ids=["entity-chair-001"]
+    ),
+    tags=["perception"],
+    data=CWMAGraphData(
+        entities=[{"uuid": "entity-chair-001", "type": "Chair"}],
+        relations=[],
+        violations=[],
+        validation={"passed": True}
+    )
+)
+
+# Serialize to JSON
+json_str = state.to_json()
+```
 
 ---
 
-## Storage Rules
+## Storage and Persistence
 
-- Persist as `(:CWMState)` node with model-specific label (`:CWM_A_STATE`, etc.)
-- Mirror in Milvus for embedding/similarity queries
-- Link to source nodes via relationships
+When a CWMState is received/generated, the underlying data is persisted to the HCG:
+
+1. **Neo4j**: Create/update nodes with full schema properties
+2. **Milvus**: Store embeddings for similarity queries (CWM-G latent states, CWM-A semantic embeddings)
+3. **Links**: Create graph relationships between nodes
+
+### Persistence Rules
+
+- CWMState envelopes themselves are NOT persisted as nodes
+- The `data` payload is unpacked and stored as appropriate HCG node types
+- The `links` field determines relationship creation
+- `tags` may be stored as node properties or separate Tag nodes
+
+---
+
+## Implementation Status
+
+| Component | Status | Notes |
+|-----------|--------|-------|
+| CWMState SDK models | Implemented | Generated from OpenAPI spec |
+| CWM-A payload | Implemented | `CWMAGraphData` with validation |
+| CWM-G payload | Implemented | `CWMGImaginedData` with embeddings |
+| CWM-E payload | Implemented | `CWMESentimentData` with deltas |
+| API endpoints | Implemented | `/sophia/state/*` endpoints |
+| Persistence layer | Partial | Neo4j storage, Milvus pending |
 
 ---
 
 ## Open Questions
 
-1. Should ephemeral state use CWMState envelope?
-2. Is `trigger` field required for PersonaEntry?
-3. Which events should trigger reflection?
+1. **Ephemeral State**: Should ephemeral state (status=`ephemeral`) use the CWMState envelope, or a lighter-weight format? Current design includes it but may be overkill for high-frequency updates.
+
+2. **Trigger Field**: Is a `trigger` field required for PersonaEntry to indicate what caused the reflection? Currently derived from `links.process_ids` but may need explicit field.
+
+3. **Reflection Events**: Which events should trigger CWM-E reflection?
+   - End of plan execution?
+   - Failure events?
+   - Novel entity encounters?
+   - Time-based (daily diary)?
+
+4. **Streaming Updates**: For real-time CWM-G predictions, should we stream individual ImaginedStates or batch them in a single CWMState?
+
+5. **Validation Strictness**: Should API reject CWMState with mismatched `model_type` and `data` payload type, or auto-correct?
+
+6. **Compression**: For high-dimensional embeddings in CWM-G data, should we use base64 encoding or reference Milvus IDs?
 
 ---
 
 ## See Also
 
-- [CWM Layers](CWM-Layers)
-- [Memory and Planning](Memory-and-Planning)
+- [CWM Layers](CWM-Layers) - Detailed node types and relationships
+- [Memory and Planning](Memory-and-Planning) - How CWM integrates with planning
+- [HCG & Ontology](HCG-Ontology) - Full graph schema
+- [Ingestion](Ingestion) - How data enters the CWM
