@@ -1,0 +1,79 @@
+# Architecture
+
+LOGOS consists of five tightly-coupled components that communicate via REST APIs and share a common knowledge store.
+
+## System Overview
+
+```
+┌─────────────────────────────────────────────────────────────────────────┐
+│                              Apollo                                      │
+│                    (CLI / Web Dashboard)                                │
+└────────────────────────────┬────────────────────────────────────────────┘
+                             │
+┌────────────────────────────┴────────────────────────────────────────────┐
+│                              Sophia                                      │
+│              (Cognitive Core: Planning, Reasoning)                       │
+└───────────┬─────────────────────────────────────────┬───────────────────┘
+            │                                         │
+┌───────────┴───────────┐                 ┌───────────┴───────────┐
+│        Hermes         │                 │        Talos          │
+│  (Language Services)  │                 │  (Hardware Abstraction)│
+└───────────────────────┘                 └───────────────────────┘
+            │                                         │
+            └─────────────────┬───────────────────────┘
+                              │
+┌─────────────────────────────┴───────────────────────────────────────────┐
+│                         HCG (Neo4j + Milvus)                             │
+│                    Hybrid Cognitive Graph                                │
+└─────────────────────────────────────────────────────────────────────────┘
+```
+
+## Components
+
+| Component | Role | Port |
+|-----------|------|------|
+| **[Sophia](Architecture-Sophia)** | Cognitive core - orchestration, planning, world model | 48000 |
+| **[Hermes](Architecture-Hermes)** | Language - embeddings, NLP, STT/TTS | 18000 |
+| **[Talos](Architecture-Talos)** | Hardware - sensors, actuators, capabilities | 58000 |
+| **[Apollo](Architecture-Apollo)** | UI - CLI, web dashboard | 28000 |
+| **LOGOS** | Foundry - contracts, ontology, shared config | — |
+
+## Data Flow
+
+1. **User input** → Apollo parses and sends to Sophia
+2. **Planning** → Sophia queries HCG for knowledge, generates plan
+3. **Language** → Sophia uses Hermes for embeddings, NLP as needed
+4. **Execution** → Sophia sends commands to Talos (or simulates)
+5. **Perception** → Talos/Hermes send observations back to Sophia
+6. **Storage** → Sophia updates HCG with new knowledge
+
+## Deployment Modes
+
+| Mode | Description | Components |
+|------|-------------|------------|
+| **Graph-only** | Knowledge manipulation, no perception | Sophia + HCG |
+| **Perception** | Language/vision, no hardware | Sophia + Hermes + HCG |
+| **Simulated** | Full stack with simulated hardware | All (Talos simulated) |
+| **Physical** | Real robot integration | All (Talos with drivers) |
+
+## Port Allocation
+
+Each repo has a unique offset to avoid conflicts:
+
+| Repo | Offset | Neo4j HTTP | API |
+|------|--------|------------|-----|
+| hermes | +10000 | 17474 | 18000 |
+| apollo | +20000 | 27474 | 28000 |
+| logos | +30000 | 37474 | 38000 |
+| sophia | +40000 | 47474 | 48000 |
+| talos | +50000 | 57474 | 58000 |
+
+See [Testing Standards](Testing-Standards) for full port allocation table.
+
+## Contract-First Development
+
+All inter-service communication is defined by OpenAPI contracts in the `logos` repo:
+- `contracts/sophia.openapi.yaml`
+- `contracts/hermes.openapi.yaml`
+
+SDKs are generated from these contracts. See the [Specification](Specification) for API details.
