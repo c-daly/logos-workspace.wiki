@@ -8,21 +8,24 @@ LOGOS consists of five tightly-coupled components that communicate via REST APIs
 ┌─────────────────────────────────────────────────────────────────────────┐
 │                              Apollo                                      │
 │                    (CLI / Web Dashboard)                                │
-└────────────────────────────┬────────────────────────────────────────────┘
-                             │
-┌────────────────────────────┴────────────────────────────────────────────┐
+└────────────────────────────────┬────────────────────────────────────────┘
+                                 │
+┌────────────────────────────────┴────────────────────────────────────────┐
+│                              Hermes                                      │
+│                  (Language: STT/TTS, NLP, Embeddings)                   │
+└────────────────────────────────┬────────────────────────────────────────┘
+                                 │
+┌────────────────────────────────┴────────────────────────────────────────┐
 │                              Sophia                                      │
 │              (Cognitive Core: Planning, Reasoning)                       │
-└───────────┬─────────────────────────────────────────┬───────────────────┘
-            │                                         │
-┌───────────┴───────────┐                 ┌───────────┴───────────┐
-│        Hermes         │                 │        Talos          │
-│  (Language Services)  │                 │  (Hardware Abstraction)│
-└───────────────────────┘                 └───────────────────────┘
-            │                                         │
-            └─────────────────┬───────────────────────┘
-                              │
-┌─────────────────────────────┴───────────────────────────────────────────┐
+└───────────────────────────────────────────────────┬─────────────────────┘
+                                                    │
+                                        ┌───────────┴───────────┐
+                                        │        Talos          │
+                                        │  (Hardware Abstraction)│
+                                        └───────────────────────┘
+                                                    │
+┌───────────────────────────────────────────────────┴─────────────────────┐
 │                         HCG (Neo4j + Milvus)                             │
 │                    Hybrid Cognitive Graph                                │
 └─────────────────────────────────────────────────────────────────────────┘
@@ -40,9 +43,9 @@ LOGOS consists of five tightly-coupled components that communicate via REST APIs
 
 ## Data Flow
 
-1. **User input** → Apollo parses and sends to Sophia
-2. **Planning** → Sophia queries HCG for knowledge, generates plan
-3. **Language** → Sophia uses Hermes for embeddings, NLP as needed
+1. **User input** → Apollo sends to Hermes for language processing
+2. **Routing** → Hermes forwards processed request to Sophia
+3. **Planning** → Sophia queries HCG for knowledge, generates plan
 4. **Execution** → Sophia sends commands to Talos (or simulates)
 5. **Perception** → Talos/Hermes send observations back to Sophia
 6. **Storage** → Sophia updates HCG with new knowledge

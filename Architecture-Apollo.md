@@ -13,7 +13,7 @@ Apollo provides user interaction surfaces:
 - CLI for development/testing
 - Web dashboard for visualization
 - Voice interface (via Hermes STT/TTS)
-- Goal submission to Sophia
+- Goal submission (via Hermes)
 
 **Key principle:** Apollo is a thin client - intelligence lives in Sophia.
 
@@ -51,7 +51,7 @@ Stack: Vite + React + TypeScript + Tailwind
 
 | Endpoint | Purpose | Status |
 |----------|---------|--------|
-| `/goal` | Submit goal to Sophia | **Implemented** |
+| `/goal` | Submit goal (via Hermes) | **Implemented** |
 | `/status` | Get system status | **Implemented** |
 | `/chat` | Conversational interface | **Planned** |
 
@@ -60,27 +60,27 @@ Stack: Vite + React + TypeScript + Tailwind
 ## Data Flow
 
 ```
-User Input ──► Apollo ──► Sophia (via SDK)
-                │              │
-                ▼              ▼
-            Display        HCG Update
-                │              │
-                └──────────────┘
-                       ▼
-               Response to User
+User Input ──► Apollo ──► Hermes ──► Sophia
+                │           │           │
+                ▼           ▼           ▼
+            Display     STT/NLP     HCG Update
+                │                       │
+                └───────────────────────┘
+                            ▼
+                   Response to User
 ```
 
 ---
 
 ## SDK Usage
 
-Apollo uses generated SDKs:
+Apollo uses generated SDKs to communicate with Hermes:
 
 ```python
-from logos_sophia_sdk import SophiaClient
+from logos_hermes_sdk import HermesClient
 
-client = SophiaClient(base_url="http://localhost:48000")
-result = client.plan(goal="pick up the red block")
+client = HermesClient(base_url="http://localhost:18000")
+result = client.process_goal(goal="pick up the red block")
 ```
 
 ---
