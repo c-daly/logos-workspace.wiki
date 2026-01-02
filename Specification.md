@@ -18,10 +18,10 @@ LOGOS combines symbolic reasoning (knowledge graphs), learned world models (JEPA
 
 | Component | Purpose | Status |
 |-----------|---------|--------|
-| **Sophia** | Cognitive core - planning, reasoning, orchestration | **Implemented** (core), **Planned** (CWM-G/E) |
-| **Hermes** | Language services - embeddings, NLP, STT/TTS | **Implemented** |
-| **Talos** | Hardware abstraction - sensors, actuators | **Implemented** (simulation) |
-| **Apollo** | User interface - CLI, web dashboard | **Implemented** |
+| **[Sophia](Architecture-Sophia)** | Cognitive core - planning, reasoning, orchestration | **Implemented** (core), **Planned** (CWM-G/E) |
+| **[Hermes](Architecture-Hermes)** | Language services - embeddings, NLP, STT/TTS | **Implemented** |
+| **[Talos](Architecture-Talos)** | Hardware abstraction - sensors, actuators | **Implemented** (simulation) |
+| **[Apollo](Architecture-Apollo)** | User interface - CLI, web dashboard | **Implemented** |
 | **[Logos](Architecture-Logos)** | Foundry - contracts, ontology, shared tooling | **Implemented** |
 
 ### Data Flow
