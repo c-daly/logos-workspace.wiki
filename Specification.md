@@ -22,7 +22,7 @@ LOGOS combines symbolic reasoning (knowledge graphs), learned world models (JEPA
 | **Hermes** | Language services - embeddings, NLP, STT/TTS | **Implemented** |
 | **Talos** | Hardware abstraction - sensors, actuators | **Implemented** (simulation) |
 | **Apollo** | User interface - CLI, web dashboard | **Implemented** |
-| **[LOGOS](Architecture-Logos)** | Foundry - contracts, ontology, shared tooling | **Implemented** |
+| **[Logos](Architecture-Logos)** | Foundry - contracts, ontology, shared tooling | **Implemented** |
 
 ### Data Flow
 
