@@ -3,6 +3,7 @@
 **Core**
 - [Specification](Specification)
 - [Architecture](Architecture)
+  - [LOGOS](Architecture-Logos)
   - [Sophia](Architecture-Sophia)
   - [Hermes](Architecture-Hermes)
   - [Talos](Architecture-Talos)

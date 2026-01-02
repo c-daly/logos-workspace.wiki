@@ -39,7 +39,7 @@ LOGOS consists of five tightly-coupled components that communicate via REST APIs
 | **[Hermes](Architecture-Hermes)** | Language - embeddings, NLP, STT/TTS | 18000 |
 | **[Talos](Architecture-Talos)** | Hardware - sensors, actuators, capabilities | 58000 |
 | **[Apollo](Architecture-Apollo)** | UI - CLI, web dashboard | 28000 |
-| **LOGOS** | Foundry - contracts, ontology, shared config | — |
+| **[LOGOS](Architecture-Logos)** | Foundry - contracts, ontology, infrastructure, shared tooling | — |
 
 ## Data Flow
 
