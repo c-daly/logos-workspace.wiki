@@ -3,7 +3,7 @@
 Hermes provides stateless language services - embeddings, NLP, speech processing.
 
 **Repository:** [hermes](https://github.com/c-daly/hermes)
-**Port:** 18000
+**Port:** 17000
 
 ---
 
@@ -79,7 +79,7 @@ Text ──► Tokenize ──► Model Encode ──► Vector (384d)
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `HERMES_PORT` | 18000 | API port |
+| `HERMES_PORT` | 17000 | API port |
 | `MILVUS_HOST` | localhost | Vector store |
 | `MILVUS_PORT` | 19530 | Milvus gRPC |
 | `HERMES_EMBED_MODEL` | all-MiniLM-L6-v2 | Embedding model |

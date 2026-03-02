@@ -162,6 +162,21 @@ RETURN n
 
 ---
 
+## Implementation Status
+
+| Component | Status | Notes |
+|-----------|--------|-------|
+| Neo4j graph operations | **Implemented** | Read + write operations (PR #489) |
+| Milvus vector store | **Implemented** | Integration with collection.load() fix (PR #493) |
+| SHACL validation | **Implemented** | pySHACL and n10s support |
+| Seeder module | **Implemented** | HCG seeder for bootstrapping graph data (PR #489) |
+| Type classification | **Implemented** | TypeCentroid collection for dynamic typing (PR #494) |
+| Edge reification | **Implemented** | Reified relationship support (PR #490) |
+| Relation extraction | **Implemented** | With smoke tests (PR #491) |
+| Ontology hierarchy restructure | **In Progress** | PR #510, open |
+
+---
+
 ## Open Questions
 
 1. **Sharding** - How to scale HCG for large graphs?

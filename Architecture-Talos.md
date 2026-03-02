@@ -3,7 +3,7 @@
 Talos is the hardware abstraction layer - sensors, actuators, and physical world simulation.
 
 **Repository:** [talos](https://github.com/c-daly/talos)
-**Port:** 58000
+**Port:** 57000
 
 ---
 
@@ -77,7 +77,7 @@ Sophia ──► Talos API ──► Simulator / Driver
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `TALOS_PORT` | 58000 | API port |
+| `TALOS_PORT` | 57000 | API port |
 | `TALOS_MODE` | simulation | `simulation` or `physical` |
 | `TALOS_SIMULATOR` | deterministic | Simulator type |
 

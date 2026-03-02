@@ -3,7 +3,7 @@
 Sophia is the cognitive core of LOGOS - responsible for planning, reasoning, and orchestration.
 
 **Repository:** [sophia](https://github.com/c-daly/sophia)
-**Port:** 48000
+**Port:** 47000
 
 ---
 
@@ -58,10 +58,10 @@ Runs validated plans:
 
 | Endpoint | Purpose | Status |
 |----------|---------|--------|
-| `/plan` | Generate plan for goal | **Planned** |
-| `/state` | Get current world state | **Planned** |
+| `/plan` | Generate plan for goal | **Implemented** |
+| `/state` | Get current world state | **Implemented** |
 | `/simulate` | Run CWM-G imagination | **Planned** |
-| `/execute` | Execute a plan | **Planned** |
+| `/execute` | Execute a plan | **Implemented** |
 
 ---
 
@@ -95,7 +95,7 @@ Apollo ──► Orchestrator ──► Planner ──► Validator
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `SOPHIA_PORT` | 48000 | API port |
+| `SOPHIA_PORT` | 47000 | API port |
 | `NEO4J_URI` | bolt://localhost:7687 | HCG connection |
 | `MILVUS_HOST` | localhost | Vector store |
 

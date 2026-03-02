@@ -3,7 +3,7 @@
 Apollo is the user interface layer - CLI, web dashboard, and command processing.
 
 **Repository:** [apollo](https://github.com/c-daly/apollo)
-**Port:** 28000
+**Port:** 27000
 
 ---
 
@@ -77,7 +77,7 @@ Apollo uses generated SDKs to communicate with Hermes:
 ```python
 from logos_hermes_sdk import HermesClient
 
-client = HermesClient(base_url="http://localhost:18000")
+client = HermesClient(base_url="http://localhost:17000")
 result = client.process_goal(goal="pick up the red block")
 ```
 
@@ -87,9 +87,9 @@ result = client.process_goal(goal="pick up the red block")
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `APOLLO_PORT` | 28000 | API port |
-| `SOPHIA_URL` | http://localhost:48000 | Sophia endpoint |
-| `HERMES_URL` | http://localhost:18000 | Hermes endpoint |
+| `APOLLO_PORT` | 27000 | API port |
+| `SOPHIA_URL` | http://localhost:47000 | Sophia endpoint |
+| `HERMES_URL` | http://localhost:17000 | Hermes endpoint |
 
 ---
 

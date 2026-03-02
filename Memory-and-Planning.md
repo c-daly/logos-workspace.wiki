@@ -2,7 +2,7 @@
 
 Sophia's memory architecture and planning model.
 
-**Status: Planned** - Design complete, implementation pending.
+**Status: Partial** - Persistent memory layer (HCG) implemented with cognitive loop foundation (PR #490). Ephemeral memory and planning model still planned.
 
 ---
 

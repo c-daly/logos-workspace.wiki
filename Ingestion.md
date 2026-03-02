@@ -173,6 +173,21 @@ Image ──► JEPA Encoder ──► Latent Vector
 
 ---
 
+## Implementation Status
+
+| Component | Status | Notes |
+|-----------|--------|-------|
+| SHACL validation (Level 1) | **Implemented** | Schema validation via pySHACL |
+| Semantic validation (Level 2) | **Planned** | Consistency checks not yet built |
+| Text embedding pipeline | **Implemented** | Via Hermes `/embed_text` |
+| Milvus integration | **Implemented** | With collection.load() fix (PR #493) |
+| Relation extraction | **Implemented** | With smoke tests (PR #491) |
+| HCG write operations | **Implemented** | Seeder module (PR #489) |
+| Frame embedding (JEPA) | **Planned** | Awaiting JEPA integration |
+| Deduplication | **Planned** | Design complete |
+
+---
+
 ## Open Questions
 
 1. **Batch vs. streaming** - When to use each?

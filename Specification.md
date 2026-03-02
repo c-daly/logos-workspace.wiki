@@ -84,7 +84,7 @@ Learned dynamics from JEPA model.
 
 | Feature | Status |
 |---------|--------|
-| PerceptionFrame storage | **Planned** |
+| PerceptionFrame storage | **Implemented** (node types) |
 | JEPA simulation rollouts | **Planned** |
 | Imagined state predictions | **Planned** |
 
@@ -94,8 +94,8 @@ Persona reflection and preferences.
 
 | Feature | Status |
 |---------|--------|
-| EmotionState tagging | **Planned** |
-| PersonaEntry diary | **Planned** |
+| EmotionState tagging | **Implemented** (node types) |
+| PersonaEntry diary | **Implemented** (persona seeding via PR #495) |
 | Preference learning | **Planned** |
 
 ---
@@ -172,13 +172,15 @@ See [Memory and Planning](Memory-and-Planning) for details.
 
 ## Port Allocation
 
-| Repo | Offset | Neo4j HTTP | API |
-|------|--------|------------|-----|
-| hermes | +10000 | 17474 | 18000 |
-| apollo | +20000 | 27474 | 28000 |
-| logos | +30000 | 37474 | 38000 |
-| sophia | +40000 | 47474 | 48000 |
-| talos | +50000 | 57474 | 58000 |
+| Repo | Offset | API | Neo4j HTTP (test) | Neo4j Bolt (test) |
+|------|--------|-----|--------------------|--------------------|
+| hermes | +10000 | 17000 | 17474 | 17687 |
+| apollo | +20000 | 27000 | 27474 | 27687 |
+| logos | +30000 | 37000 | 37474 | 37687 |
+| sophia | +40000 | 47000 | 47474 | 47687 |
+| talos | +50000 | 57000 | 57474 | 57687 |
+
+Infrastructure (shared): Neo4j 7474/7687, Milvus 19530
 
 ---
 
@@ -194,4 +196,4 @@ Key unresolved decisions:
 
 ---
 
-*Last updated: 2026-01-02*
+*Last updated: 2026-03-02*

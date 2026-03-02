@@ -7,8 +7,8 @@ This page aggregates unresolved design decisions across the LOGOS system. Each q
 See [Memory and Planning](Memory-and-Planning) for context.
 
 - **Salience scoring mechanism**: How exactly is salience calculated? What triggers promotion from ephemeral to persistent memory?
-- **Session boundaries**: What defines a "session"? Start/end conditions, persistence scope.
-- **Abstraction granularity**: How does Sophia decide "this strategy is generalizable"? What level of abstraction for tags?
+- **Session boundaries**: What defines a "session"? Start/end conditions, persistence scope. *(Still open -- tracked in sophia [#101](https://github.com/c-daly/sophia/issues/101))*
+- **Abstraction granularity**: How does Sophia decide "this strategy is generalizable"? What level of abstraction for tags? *(Partially addressed -- ontology hierarchy restructure in progress, see logos [PR #510](https://github.com/c-daly/logos/pull/510))*
 - **Tag vocabulary**: Are tags predefined or emergent? How to prevent tag proliferation?
 
 ## CWM & State
@@ -31,7 +31,7 @@ See [Memory and Planning](Memory-and-Planning) for context.
 
 See [Memory and Planning](Memory-and-Planning) for context.
 
-- **Type creation criteria**: When does Sophia decide to create a new type vs. use an existing one?
+- **Type creation criteria**: When does Sophia decide to create a new type vs. use an existing one? *(Partially resolved -- TypeCentroid implemented in logos [PR #494](https://github.com/c-daly/logos/pull/494))*
 - **Field inference**: Are fields inferred from instances, defined upfront, or both?
 - **Type versioning**: What happens when a type's schema needs to change?
 
@@ -51,6 +51,6 @@ See [Specification](Specification) for context.
 
 ---
 
-*Last updated: 2026-01-02*
+*Last updated: 2026-03-02*
 
 To add an open question, add it to the relevant documentation page's "Open Questions" section, then update this summary page.

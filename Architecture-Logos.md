@@ -134,20 +134,22 @@ The `logos_test_utils` package provides:
 
 LOGOS defines the port allocation scheme used by all repos:
 
-| Repo | Offset | Neo4j HTTP | API |
-|------|--------|------------|-----|
-| hermes | +10000 | 17474 | 18000 |
-| apollo | +20000 | 27474 | 28000 |
-| logos | +30000 | 37474 | 38000 |
-| sophia | +40000 | 47474 | 48000 |
-| talos | +50000 | 57474 | 58000 |
+| Repo | Offset | Neo4j HTTP | Neo4j Bolt | API |
+|------|--------|------------|------------|-----|
+| hermes | +10000 | 17474 | 17687 | 17000 |
+| apollo | +20000 | 27474 | 27687 | 27000 |
+| logos | +30000 | 37474 | 37687 | 37000 |
+| sophia | +40000 | 47474 | 47687 | 47000 |
+| talos | +50000 | 57474 | 57687 | 57000 |
+
+Shared infrastructure (no offset): Neo4j 7474/7687, Milvus 19530
 
 Access via `logos_config`:
 
 ```python
 from logos_config import get_port, ServiceName
 
-sophia_port = get_port(ServiceName.SOPHIA)  # 48000
+sophia_port = get_port(ServiceName.SOPHIA)  # 47000
 ```
 
 ---

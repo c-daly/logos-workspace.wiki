@@ -58,9 +58,9 @@ poetry run pytest tests/unit/ -v
 
 | Service | Command | Port |
 |---------|---------|------|
-| Hermes | `poetry run uvicorn hermes.api:app --port 8080` | 8080 |
-| Sophia | `poetry run uvicorn sophia.api.app:app --port 8000` | 8000 |
-| Apollo | `npm run dev` (from webapp/) | 3000 |
+| Hermes | `poetry run uvicorn hermes.api:app --port 17000` | 17000 |
+| Sophia | `poetry run uvicorn sophia.api.app:app --port 47000` | 47000 |
+| Apollo | `npm run dev` (from webapp/) | 27000 |
 
 ## Port Allocation
 
@@ -68,11 +68,11 @@ Each repo uses unique port prefix for test isolation:
 
 | Repo | Neo4j HTTP | Neo4j Bolt | API |
 |------|------------|------------|-----|
-| hermes | 17474 | 17687 | 18000 |
-| apollo | 27474 | 27687 | 28000 |
-| logos | 37474 | 37687 | 38000 |
-| sophia | 47474 | 47687 | 48000 |
-| talos | 57474 | 57687 | 58000 |
+| hermes | 17474 | 17687 | 17000 |
+| apollo | 27474 | 27687 | 27000 |
+| logos | 37474 | 37687 | 37000 |
+| sophia | 47474 | 47687 | 47000 |
+| talos | 57474 | 57687 | 57000 |
 
 > Dev infrastructure uses default ports (7474, 7687, 19530). Offsets are for test isolation.
 

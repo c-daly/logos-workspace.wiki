@@ -17,12 +17,14 @@
 
 **Cognition**
 - [Memory & Planning](Memory-and-Planning)
+- [Cognitive Loop](Cognitive-Loop)
 
 **Development**
 - [Getting Started](Getting-Started)
 - [Testing Standards](Testing-Standards)
 - [Git Workflow](Git-Workflow)
 - [Templates](Templates)
+- [Observability](Observability)
 
 **Reference**
 - [Open Questions](Open-Questions)

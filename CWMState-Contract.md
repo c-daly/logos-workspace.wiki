@@ -419,7 +419,7 @@ When a CWMState is received/generated, the underlying data is persisted to the H
 | CWM-G payload | Implemented | `CWMGImaginedData` with embeddings |
 | CWM-E payload | Implemented | `CWMESentimentData` with deltas |
 | API endpoints | Implemented | `/sophia/state/*` endpoints |
-| Persistence layer | Partial | Neo4j storage, Milvus pending |
+| Persistence layer | **Implemented** | Neo4j + Milvus storage (Milvus fix PR #493) |
 
 ---
 

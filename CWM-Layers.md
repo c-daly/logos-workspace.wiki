@@ -37,7 +37,7 @@ The Causal World Model (CWM) is LOGOS's unified representation of the world, com
 
 ## CWM-A: Abstract/Associative World Model
 
-**Status: Implemented** (node types and relationships), **Partial** (full reasoning engine)
+**Status: Implemented** (node types, relationships, and cognitive loop foundation via PR #490), **Partial** (full reasoning engine)
 
 CWM-A stores symbolic knowledge for commonsense reasoning, declarative facts, and abstract associations. It enables Sophia to reason about the world using structured knowledge rather than learned dynamics.
 
@@ -338,7 +338,7 @@ RETURN pf, ip, collect(is) as trajectory
 
 ## CWM-E: Emotional/Experiential World Model
 
-**Status: Implemented** (node types), **Planned** (Emotion Engine detection pipeline)
+**Status: Implemented** (node types, persona entry seeding as state nodes via PR #495), **Planned** (Emotion Engine detection pipeline)
 
 CWM-E stores emotional context, persona reflection, and learned preferences. It enables Sophia to maintain a consistent persona, learn from experience, and incorporate emotional valence into planning and communication.
 
@@ -519,11 +519,13 @@ The three CWM layers interact through cross-layer relationships:
 | Component | Status | Notes |
 |-----------|--------|-------|
 | CWM-A Node Types | Implemented | Fact, Association, Abstraction, Rule |
-| CWM-A Relationships | Implemented | Core relationships defined |
+| CWM-A Relationships | Implemented | Core relationships defined, edge reification (PR #490) |
 | CWM-G Node Types | Implemented | PerceptionFrame, ImaginedProcess, ImaginedState |
 | CWM-G JEPA Integration | Partial | V-JEPA2 fine-tuning in progress |
 | CWM-E Node Types | Implemented | EmotionState, PersonaEntry, Preference |
+| CWM-E Persona Seeding | Implemented | Persona entries seeded as state nodes (PR #495) |
 | CWM-E Emotion Engine | Planned | Detection pipeline not yet built |
+| Cognitive Loop Foundation | Implemented | Core loop established (PR #490) |
 | Cross-CWM Queries | Implemented | Unified query interface available |
 | Promotion Pipeline | Partial | Manual promotion only |
 | Decay/GC | Planned | Not yet automated |

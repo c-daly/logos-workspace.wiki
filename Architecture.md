@@ -37,10 +37,10 @@ All communication between components is bidirectional via REST APIs.
 
 | Component | Role | Port |
 |-----------|------|------|
-| **[Sophia](Architecture-Sophia)** | Cognitive core - orchestration, planning, world model | 48000 |
-| **[Hermes](Architecture-Hermes)** | Language - embeddings, NLP, STT/TTS | 18000 |
-| **[Talos](Architecture-Talos)** | Hardware - sensors, actuators, capabilities | 58000 |
-| **[Apollo](Architecture-Apollo)** | UI - CLI, web dashboard | 28000 |
+| **[Sophia](Architecture-Sophia)** | Cognitive core - orchestration, planning, world model | 47000 |
+| **[Hermes](Architecture-Hermes)** | Language - embeddings, NLP, STT/TTS | 17000 |
+| **[Talos](Architecture-Talos)** | Hardware - sensors, actuators, capabilities | 57000 |
+| **[Apollo](Architecture-Apollo)** | UI - CLI, web dashboard | 27000 |
 | **[LOGOS](Architecture-Logos)** | Foundry - contracts, ontology, infrastructure, shared tooling | — |
 
 ## Data Flow
@@ -65,13 +65,15 @@ All communication between components is bidirectional via REST APIs.
 
 Each repo has a unique offset to avoid conflicts:
 
-| Repo | Offset | Neo4j HTTP | API |
-|------|--------|------------|-----|
-| hermes | +10000 | 17474 | 18000 |
-| apollo | +20000 | 27474 | 28000 |
-| logos | +30000 | 37474 | 38000 |
-| sophia | +40000 | 47474 | 48000 |
-| talos | +50000 | 57474 | 58000 |
+| Repo | Offset | Neo4j HTTP | Neo4j Bolt | API |
+|------|--------|------------|------------|-----|
+| hermes | +10000 | 17474 | 17687 | 17000 |
+| apollo | +20000 | 27474 | 27687 | 27000 |
+| logos | +30000 | 37474 | 37687 | 37000 |
+| sophia | +40000 | 47474 | 47687 | 47000 |
+| talos | +50000 | 57474 | 57687 | 57000 |
+
+Shared infrastructure (no offset): Neo4j 7474/7687, Milvus 19530
 
 See [Testing Standards](Testing-Standards) for full port allocation table.
 
